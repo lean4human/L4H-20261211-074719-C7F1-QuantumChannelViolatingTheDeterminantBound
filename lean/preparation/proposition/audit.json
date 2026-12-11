@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is excluded by the positive dimension requirement. An empty Kraus family cannot satisfy trace preservation in positive dimension.",
+      "clause": "dimension-and-channel",
+      "conclusion": "The matrix of the witness represents a complex-linear completely positive and trace-preserving operator on the entire matrix algebra.",
+      "definitions": "A finite Kraus family gives the component formula for the linear map, and the sum of its adjoint products is the identity.",
+      "dependencies": "The finite-dimensional Kraus representation is equivalent to complete positivity and the stated normalization is equivalent to trace preservation.",
+      "hypotheses": "The domain and codomain have the same dimension, and the witness must satisfy the channel predicate.",
+      "nonvacuity": "The identity channel has one Kraus operator, the identity matrix, so the channel condition admits a map in each positive dimension.",
+      "quantifiers": "The target chooses one positive natural dimension and one map on the square complex matrix algebra of that dimension.",
+      "scope_and_credit": "The channel definition comes from Section Two subsection One of Caro and Graswald. Their conclusion asks for existence in some dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated singular value contributes once per occurrence, zero singular values are retained, and the empty product equals one.",
+      "clause": "determinant-and-spectrum",
+      "conclusion": "The least-indexed list entries form the requested product, and the real part of the complex determinant gives the determinant used by the paper.",
+      "definitions": "The roots of the characteristic polynomial of the adjoint followed by the operator are the squared singular values with multiplicity in the matrix-unit basis.",
+      "dependencies": "The matrix units are orthonormal for the Hilbert–Schmidt inner product, and the Hermitian Gram matrix has nonnegative eigenvalues.",
+      "hypotheses": "The matrix represents a channel, whose Hermiticity preservation gives a real matrix on a Hermitian basis and hence a real determinant.",
+      "nonvacuity": "Every channel matrix has a sorted singular spectrum in finite dimension, so the spectral encoding imposes no extra restriction on channel witnesses.",
+      "quantifiers": "The list has one entry for each matrix unit, and every entry is constrained to be nonnegative. The monotonicity condition orders all entries.",
+      "scope_and_credit": "The ascending singular-value convention is stated in Section Two. Corollary Four dot Sixteen uses the product of its initial entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero is explicitly the identity and continuity holds at zero on the nonnegative half-line. Values at negative times impose no conditions.",
+      "clause": "continuous-semigroup",
+      "conclusion": "The time-one value can be used as a factor in an ordered product that approximates a divisible map.",
+      "definitions": "A factor is the value at time one of a continuous semigroup of channels starting at the identity.",
+      "dependencies": "Finite-dimensional entrywise continuity is equivalent to operator continuity. Definition Two dot One and Theorem Two dot Two identify these factors with exponentials of Lindblad generators.",
+      "hypotheses": "The channel condition applies at every nonnegative time and the entrywise continuity is restricted to the closed nonnegative half-line.",
+      "nonvacuity": "A constant identity family satisfies the semigroup laws and gives one allowable time-one map.",
+      "quantifiers": "For each allowable factor the target requires a family of maps satisfying the given laws for all nonnegative times and pairs of such times.",
+      "scope_and_credit": "Caro and Graswald use the continuous semigroup definition in Section Two and cite the standard generator characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty list has identity product. Including it leaves the closure unchanged because the identity is already an allowable time-one map.",
+      "clause": "closed-divisibility",
+      "conclusion": "The witness must fail this approximation predicate. Membership in the original closure agrees because generator exponentials can be subdivided into equal arbitrarily small steps.",
+      "definitions": "Finite lists encode ordered products. Entrywise approximation in all positive tolerances encodes their closure in the finite-dimensional operator space.",
+      "dependencies": "Definition Three dot Two and Remarks Three dot Three and Three dot Four justify replacing small steps by arbitrary Lindblad exponential factors before taking the closure.",
+      "hypotheses": "Every entry of the factor list must itself be the time-one value of a continuous quantum dynamical semigroup.",
+      "nonvacuity": "The approximation predicate holds for the identity at every positive tolerance. Its negation expresses a genuine exclusion that the candidate channel must satisfy.",
+      "quantifiers": "For every positive tolerance, the predicate asks for a finite ordered list whose product approximates the map in every matrix entry.",
+      "scope_and_credit": "Wolf and Cirac introduced infinitesimal divisibility for channels. Caro and Graswald apply that notion and pose this separate determinant-bound witness question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real expression is nonnegative and its floor does not exceed the number of singular values. Its floor is zero in dimension one.",
+      "clause": "proved-cutoff",
+      "conclusion": "A witness in this disjunct strictly violates the upper bound in the corollary at its stated factor count.",
+      "definitions": "The expression is twice the dimension minus twice the square root of twice the dimension plus one, with the floor taken at the end.",
+      "dependencies": "The comparison is anchored in Corollary Four dot Sixteen and uses the defined least-singular-value product.",
+      "hypotheses": "Only the first disjunct uses this factor count. The common channel, spectrum and nondivisibility requirements still apply.",
+      "nonvacuity": "For each dimension the cutoff picks a defined prefix, and a witness remains a separate existence requirement.",
+      "quantifiers": "For the chosen positive dimension, the first factor count is the floor of the specified real expression.",
+      "scope_and_credit": "Caro and Graswald prove necessity for divisible channels and explicitly ask for an upper-bound violation in Section Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive dimension makes natural subtraction exact and the factor count never exceeds the square of the dimension.",
+      "clause": "proposed-cutoff",
+      "conclusion": "A strict violation at this factor count suffices for the second disjunct of the existence question.",
+      "definitions": "The proposed cutoff is a count of the smallest singular values in the determinant upper bound.",
+      "dependencies": "Remark Four dot Twenty uses this count in its ratio search. Example Four dot Seventeen identifies an obstruction for larger cutoffs.",
+      "hypotheses": "The witness is still a channel outside the divisibility closure, as the proposed upper bound is not a proved necessity.",
+      "nonvacuity": "The second factor count is well-defined in every positive dimension. The proposed criterion does not assert that its violating witness exists.",
+      "quantifiers": "For the same positive dimension, the second factor count is twice the dimension less two.",
+      "scope_and_credit": "Caro and Graswald report the numerical search at this proposed cutoff. The mean-matrix conjecture has a distinct intermediate cutoff and its own question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every factor is nonnegative, so a zero or negative determinant cannot witness the requested strict upper-bound violation.",
+      "clause": "strict-alternative",
+      "conclusion": "The conclusion is one strict violation of the determinant upper bound. Equality does not count as a violation in either branch.",
+      "definitions": "Each comparison places the product of the specified smallest singular values on the smaller side and the channel determinant on the larger side.",
+      "dependencies": "The two cutoffs come from the corollary and the remark, and the operator determinant and ascending singular-value product use their shared domain.",
+      "hypotheses": "A witness must be nondivisible and trace preserving as well as completely positive, with the determinant and spectrum of that same map.",
+      "nonvacuity": "The connective permits a witness at either cutoff. The empty-product convention and the fixed cutoffs do not themselves give a witness.",
+      "quantifiers": "A single witness channel and its sorted singular values may satisfy either strict comparison. The target uses an inclusive alternative.",
+      "scope_and_credit": "Section Five states the witness question with both alternatives. The corollary supplies the established bound and the remark supplies the proposed bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "be5bfcb2a6c747c53cda2688e8a0287aeb3e147f13ddde8feee6f13abf3cd792",
+  "repository": "lean4human/L4H-20261211-074719-C7F1-QuantumChannelViolatingTheDeterminantBound",
+  "reviewer_operation": "site-review-W2TDvL72JgKSlT8Y9hohQCk0ZtoeBSlwsAGXDSAEnnc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The whole question is matched against the Section Five witness paragraph and the two factor counts in Corollary Four dot Sixteen and Remark Four dot Twenty. The finite-dimensional channel, determinant, singular-value order and multiplicities, and exclusion from the divisibility closure are all retained. A single channel must strictly violate the upper bound at one or both cutoffs. The separate mean-matrix conjecture and other follow-up questions are outside this witness statement.",
+  "source_digest": "7f244d6555d4186f927dbc373eb43bd4c75e72efd02d622a7fb113727e413295",
+  "target_id": "proposition"
+}
