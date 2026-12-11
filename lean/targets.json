@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-074719-C7F1-QuantumChannelViolatingTheDeterminantBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a positive integer $d$ and a quantum channel $T\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)$ outside the set of infinitesimally Markovian divisible channels, such that the determinant upper bound\n$$\n\\det(T) \\le \\prod_{i=1}^{k} s_i^\\uparrow(T)\n$$\nfails for at least one of the following two choices of $k$?\n\n- The proved cutoff in Corollary Four dot Sixteen, $k=\\lfloor 2d-2\\sqrt{2d}+1\\rfloor$.\n- The proposed optimal cutoff tested in Remark Four dot Twenty, $k=2d-2$.\n\nIn either case the desired witness satisfies $\\det(T)>\\prod_{i=1}^{k}s_i^\\uparrow(T)$.",
+          "title": "Quantum channels that violate the determinant bound by smallest singular values",
+          "value": "The question tests whether the product of the smallest singular values can detect a failure of infinitesimal Markovian divisibility beyond the sign of the determinant. A witness at the proved cutoff would establish that the upper bound in the corollary imposes a nontrivial restriction on quantum channels of positive determinant."
+        },
+        "zh": {
+          "statement": "是否存在正整数 $d$ 和一个量子信道 $T\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)$，使得 $T$ 不具有无穷小马尔可夫可分性，且下面的行列式上界\n$$\n\\det(T) \\le \\prod_{i=1}^{k} s_i^\\uparrow(T)\n$$\n对下列至少一种因子数 $k$ 不成立？\n\n- 推论四点十六的已证阈值 $k=\\lfloor 2d-2\\sqrt{2d}+1\\rfloor$。\n- 注四点二十用数值方法检验的设想最优阈值 $k=2d-2$。\n\n无论采用哪一种阈值，所求信道都须满足 $\\det(T)>\\prod_{i=1}^{k}s_i^\\uparrow(T)$。",
+          "title": "寻找违反最小奇异值乘积行列式上界的量子信道",
+          "value": "此问考察最小奇异值的乘积能否在行列式符号之外识别不具有无穷小马尔可夫可分性的信道。若在已证阈值找到见证，就能说明推论中的上界对行列式为正的量子信道施加了非平凡限制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthias C. Caro",
+          "Benedikt R. Graswald"
+        ],
+        "locator": "Section Five, page twenty-two, and Remark Four dot Twenty, page nineteen, of the third arXiv revision. The proved cutoff is in Corollary Four dot Sixteen, page seventeen.",
+        "path": "README.md",
+        "prior_credit": "Caro and Graswald posed this witness question and reported their numerical search in the same paper. Corollary Four dot Sixteen establishes the necessary bound at the proved cutoff.",
+        "revision": "48d5d7ff58ec08ba4e343682e5fd59dab0626141",
+        "sha256": "7f244d6555d4186f927dbc373eb43bd4c75e72efd02d622a7fb113727e413295"
+      },
+      "state": "preparing",
+      "target_digest": "ca583b36737e132ccdc29add5df00b223ca01445d823f23f4db10ddecc91d880"
+    }
+  }
 }
